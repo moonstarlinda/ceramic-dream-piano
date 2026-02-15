@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ceramic Dream Piano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #0d0d0f;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            /* Prevents touch-scrolling jitter */
+            touch-action: none;
+        }
+        .scene {
+            perspective: 3000px;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 50%, #1a1a20 0%, #0d0d0f 100%);
+        }
+        .piano-container {
+            transform-style: preserve-3d;
+            transform: rotateY(-32deg) rotateX(8deg);
+            transition: transform 2s cubic-bezier(0.2, 0, 0.2, 1);
+            /* Performance optimization hint for browser */
+            will-change: transform;
+        }
+        .ceramic-surface {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8fa 40%, #e8e8ed 100%);
+            box-shadow: 
+                inset -2px -2px 15px rgba(0,0,0,0.03), 
+                inset 5px 5px 15px rgba(255,255,255,0.9),
+                0 30px 60px rgba(0,0,0,0.5);
+        }
+        .light-leak {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateY(-32deg) rotateX(8deg); }
+            50% { transform: translateY(-15px) rotateY(-30deg) rotateX(10deg); }
+        }
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+        @keyframes soft-breathe {
+            0%, 100% { 
+                opacity: 0.15; 
+                filter: blur(20px);
+                transform: scale(0.8);
+            }
+            50% { 
+                opacity: 0.4; 
+                filter: blur(35px);
+                transform: scale(1.1);
+            }
+        }
+        .animate-float {
+            /* Slower animation is lighter on main thread */
+            animation: float 15s infinite ease-in-out;
+        }
+        .animate-soft-breathe {
+            animation: soft-breathe 6s infinite ease-in-out;
+        }
+        .glow-transition {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "tone": "https://esm.sh/tone@^15.1.22",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
